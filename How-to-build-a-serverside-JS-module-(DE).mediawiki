@@ -1,4 +1,4 @@
-//http://www.ape-project.org/wiki/index.php/How_to_build_a_serverside_JS_module/de
+[http://www.ape-project.org/wiki/index.php/How_to_build_a_serverside_JS_module/de]
 = Wie erstelle ich ein JS Modul auf Server-Seite =
 [[Category:server]][[Category:Tutorial]]
 
@@ -27,18 +27,18 @@ Manage :
 
 Mit dem Folgenden können sie ein neues Server Komanndo registrieren :
 
-<source lang=javascript>
+```js
 	Ape.registerCmd("foocmd", true, function(params, infos) {
 
 	});
-</source>
+```
 
 
 Das registriert ein neues APE Kommando daß durch eine APE URL aufgerufen werden kann.
 
-<source>
+```
 /?[{"cmd":"foocmd","chl":1,"sessid":"ba162c29abfe2126329bbceaf09ae269","params":{"foo":"bar"}}]
-</source>
+```
 
 
 ''Ape.registerCmd()'' benötigt 3 Argumente.
@@ -60,11 +60,11 @@ Die 'Callback Funktion' wird mit 2 Argumenten aufgerufen:
 
 Beispiel:
 
-<source lang=javascript>
+```js
 	Ape.registerCmd("foocmd", true, function(params, infos) {
 		Ape.log("Die Benutzer IP : ("+infos.ip+"), foo : " + params.foo);
 	});
-</source>
+```
 
 ===== Sende einen Fehler =====
 
@@ -73,30 +73,30 @@ Es muss nur ein Array mit '''Zwei''' Elementen zurück gegeben werden.
 * ('''string''') Fehler Code
 * ('''string''') Fehler Beschreibung
 
-<source lang=javascript>
+```js
 	Ape.registerCmd("foocmd", true, function(params, infos) {
 		if (!$defined(params.john)) return 0; // sende ein "BAD_PARAMS" RAW zum Benutzer
 		if (params.john != "doe") return ["209", "NOT_A_JOHN_DOE"];
 		return 1;
 	});
-</source>
+```
 
 Der Benutzer erhält folgendes :
 
-<source>
+```
 [{"time":"1255399359","raw":"ERR","data":{"code":"209","value":"NOT_A_JOHN_DOE"}}]
-</source>
+```
 
 ==== RegisterHookCmd ====
 
 Einhängen eines existierenden Kommandos (um einige Argumente hinzuzufügen , für Instanzen)
 
-<source lang=javascript>
+```js
 	Ape.registerHookCmd("foocmd", function(params, infos) {
 		if (!$defined(params.john)) return 0;
 		return 1;
 	});
-</source>
+```
 
 Wie im Fehler-Beispiel , ''return 0'' wird ein "BAD_PARAMS" RAW zum Benutzer zurück senden.
 
@@ -111,7 +111,7 @@ Du musst ein speziell formatiertes Objekt zurück geben:
 ** '''name''': ('''string''') Raw Name
 ** '''data''': ('''object''') Raw Inhalt
 
-<source lang=javascript>
+```js
 	Ape.registerHookCmd("foocmd", function(params, infos) {
 		if (!$defined(params.john)) return 0;
 		if (params.john != "doe") return ["209", "NOT_A_JOHN_DOE"];
@@ -119,13 +119,13 @@ Du musst ein speziell formatiertes Objekt zurück geben:
 			'raw':{'name':'CUSTOM_RAW','data':{'foo':'bar'}}
 		};
 	});
-</source>
+```
 
 Der Benutzer erhält folgendes:
 
-<source>
+```
 [{"time":"1255399359","raw":"CUSTOM_RAW","data":{"foo":"bar"}}]
-</source>
+```
 
 === RAW ===
 
@@ -138,44 +138,44 @@ Eine Nachricht ist wie folgt formatiert :
 * RAW.data ('''mixed''') Daten gesendet vom Server.
 
 Beispiel:
-<source>
+```
 {"time":"1255281320","raw":"FOOBAR","data":{"foo":"bar","irgendwas":["a","b"]}}
-</source>
+```
 
 ==== sendRaw ====
 
 Jede APE Einheit hat eine Pipe (Benutzer , Kanäle , Proxy und so weiter).
 
-<source lang=javascript>
+```js
 pipe.sendRaw("CUSTOM_RAW", {"foo":"bar"});
-</source>
+```
 
 
 Das sendet ein "CUSTOM_RAW" RAW zur ''Pipe''.
 
-<source>
+```
 {"time":"1255281320","raw":"CUSTOM_RAW","data":{"foo":"bar"}}
-</source>
+```
 
 
 Zur Ergänzung des vorherigen Beispieles:
 
-<source lang=javascript>
+```js
 	Ape.registerCmd("foocmd", true, function(params, infos) {
 		Ape.log("Die Benutzer IP : ("+infos.ip+"), foo : " + params.foo);
 		infos.user.pipe.sendRaw("CUSTOM_RAW", {"foo":"bar"});
 	});
-</source>
+```
 
 
 Sie können eine 'pipe' empfangen mittels seiner '''pubid''' (öffenltichen ID)
 
-<source lang=javascript>
+```js
 	Ape.registerCmd("foocmd", true, function(params, infos) {
 		Ape.log("Die Benutzer IP : ("+infos.ip+"), foo : " + params.foo);
 		Ape.getPipe(params.pubid).sendRaw("CUSTOM_RAW", {"foo":"bar"});
 	});
-</source>
+```
 
 Das sendet ein RAW zur Pipe mit der übereinstimmenden öffentlichen ID aus params.puid.
 
@@ -187,11 +187,11 @@ In der Tat können Sie ein einfaches ''infos.user.pipe.sendRaw'' benutzen,  aber
 
 Um diese Lücke zu schliessen , kannst folgendes direkt benutzen:
 
-<source lang=javascript>
+```js
 	Ape.registerCmd("foocmd", true, function(params, infos) {
 		infos.sendResponse('custom_raw', {'foo':'bar'});
 	});
-</source>
+```
 
 Das fügt das erhaltene ''chl'' vom Kommando zum RAW hinzu.
 
@@ -206,18 +206,18 @@ Du kannst auf "Spezielle Events" höhren , die da wären :
 * '''mkchan''': function(channel) wenn ein neuer Kanal erzeugt wird.
 * '''rmchan''': function(channel) wenn ein Kanal gelöscht wird.
 
-<source lang=javascript>
+```js
 Ape.addEvent("adduser", function(user) {
 	Ape.log("Neuer Benutzer :)");
 });
 Ape.addEvent("join", function(user, channel) {
 	Ape.log("Neuer Benutzer ist dem Kanal ("+channel.getProperty('name')+") beigetreten :)");
 });
-</source>
+```
 
 Alle Objekte die zu Events geleitet werden sind dauerhaft. Das bedeutet das private Daten innerhalb ''user'', ''channel'', ... gepackt werden können.
 
-<source lang=javascript>
+```js
 Ape.addEvent("adduser", function(user) {
 	Ape.log("Neuer Benutzer :)"); 
 	user.foo = "bar"; //Like this.
@@ -225,7 +225,7 @@ Ape.addEvent("adduser", function(user) {
 Ape.addEvent("join", function(user, channel) {
 	Ape.log("Neuer Benutzer "+user.foo+" ist dem Kanal ("+channel.getProperty('name')+") beigetreten. :)");
 });
-</source>
+```
 
 === Sockets ===
 
@@ -245,69 +245,69 @@ Alle Sockets sind nicht blockierend und Event gesteuert -> Hohe I/O Leistung ;)
 
 Schritte;
 
-<source lang=javascript>
+```js
 var socket = new Ape.sockClient(port, host, {flushlf: true});
-</source>
+```
 
 Hier verbinden wir uns mit host:port.
 
 
 '''flushlf''' (bool) meint das '''onRead''' Event wird nur ausgelöst wenn ein \n empfangen wurde (Daten werden dort geteilt ) z.b. foo\nbar\n  ruft '''onRead''' zweimal mit "foo" und "bar". Andererseits, '''onRead''' wird ausgelöst solange daten kommen.
 
-<source lang=javascript>
+```js
 socket.onConnect = function() {
 	Ape.log("Wir sind verbunden !");
 	this.write("Hallo\n");
 }
-</source>
+```
 
 Das defeniert ein Callback zum Aufrufen wenn die Verbingung ''ready'' ist. '''this''' Objekt bezieht sich auf den Socket selbst.
 
 
-<source lang=javascript>
+```js
 socket.onRead = function(data) {
 	Ape.log("Data : " + data);
 }
-</source>
+```
 
 Dieser Callback wird aufgerufen wenn neue Daten ''ready'' sind. Fals '''flushlf''' auf ''true'' gesetzt wurde sind führende '\n' Zeichen nicht in ''data'' vorhanden 
 
-<source lang=javascript>
+```js
 socket.onDisconnect = function() {
 	Ape.log("Wech !");
 }
-</source>
+```
 
 onDisconnect wird aufgerufen wenn die Verbindung geschlossen wird. (Vom Client oder vom Server).
 
 Um eine Verbindung zu schliessen benutze:
 
-<source lang=javascript>
+```js
 socket.close()
-</source>
+```
 
 Um Daten zu schreiben benutze :
 
-<source lang=javascript>
+```js
 socket.write(data)
-</source>
+```
 
 ==== Server ====
 
 Schritte:
 
-<source lang=javascript>
+```js
 var socket = new Ape.sockServer(port, "0.0.0.0", {flushlf: true});
-</source>
+```
 
 Das bindet "0.0.0.0" (alle für die Maschine zugewiesenen IP's ) auf den gegebenen Port.
 
-<source lang=javascript>
+```js
 socket.onAccept = function(client) {
 	Ape.log("New client !");
 	client.write("Hello world\n");
 }
-</source>
+```
 
 '''onAccept''' wird ausgelöst wenn ein neuer Client sich verbindet.
 
@@ -321,7 +321,7 @@ Andere 'Callbacks' (gleiche API wie ''socketClient'') :
 
 Denk daran das du private Daten in die Objekte von '''client''' sichern kannst um sie später wieder Aufzurufen.
 
-<source lang=javascript>
+```js
 socket.onAccept = function(client) {
 	client.foo = "bar";
 	client.write("Hallo Welt\n");
@@ -329,7 +329,7 @@ socket.onAccept = function(client) {
 socket.onRead = function(client, data) {
 	Ape.log(client.foo);
 }
-</source>
+```
 
 === Benutzer ===
 
@@ -344,9 +344,9 @@ Du kanst einige Aktionen mittels des JavaScript ''user'' Objektes machen:
 
 Diese Funktion setz eine öffentliche Eigenschaft die an jeden Benutzer, in Beziehung zu sich selber (gleicher Kanal , private Nachricht), gesendet wird. 
 
-<source lang=javascript>
+```js
 user.setProperty('foo', 'bar');
-</source>
+```
 
 Die ''foo' Eigenschaft can nun auf der Client-Seite (JSF) empfangen werden .
 
@@ -356,9 +356,9 @@ Der Wert kann entweder ein String oder ein Integer oder ein Objekt / Array sein
 
 Diese Funktion holt die öffentlichen Eigenschaften.
 
-<source lang=javascript>
+```js
 var prop = user.getProperty('foo');
-</source>
+```
 
 ==== Private Eigenschaften ====
 
@@ -366,7 +366,7 @@ Das JavaScript ''user'' Objekt wird erzeugt wenn ein Benutzer sich mit der APE v
 
 Dieses Objekt ist persistent. Das bedeutet das man alles in dem Objekt speichern kann um es später wieder nutzen zu können.
 
-<source lang=javascript>
+```js
 Ape.addEvent("adduser", function(user) {
 	user.foo = "bar";
 });
@@ -374,39 +374,39 @@ Ape.addEvent("adduser", function(user) {
 Ape.registerCmd("helloworld", function(params, infos) {
 	Ape.log(infos.user.foo);
 });
-</source>
+```
 
 ==== getUserByPubid ====
 
 Um einen ''user'' mittels seiner ''pubid'' zu erhalten:
 
-<source lang=javascript>
+```js
 var user = Ape.getUserByPubid(pubid);
-</source>
+```
 
 ==== Benutzer Pipe ====
 
 Jedes ''user'' Objekt hat ein ''pipe'' Objekt um ein RAW zu senden.
 
-<source lang=javascript>
+```js
 user.pipe.sendRaw("RAW", {"foo":"bar"});
-</source>
+```
 
 ==== beitreten (join) ====
 
 Erzwingt einen Benutzer einen Kanal  beizutreten:
 
-<source lang=javascript>
+```js
 user.join('mychannel'); /* can be either a channel name or a channel object */
-</source>
+```
 
 ==== verlassen (left)====
 
 Erzwingt einen Benutzer einen Kanal zu verlassen:
 
-<source lang=javascript>
+```js
 user.left('mychannel'); /* kann wahlweise ein Kanal oder ein Kanal Objekt sein.  */
-</source>
+```
 
 === Kanäle ===
 
@@ -418,7 +418,7 @@ Du kannst private oder öffentliche Eigenschaften setzen oder erhalten.
 
 Um ein ''channel'' Objekt mittels seines Namens zu erhalten :
 
-<source lang=javascript>
+```js
 var channel = Ape.getChannelByName('foochannel');
 channel.setProperty('foo', 'bar');
 channel.myprivate = {'my':'private'}; // kann ein String sein oder was immer du willst
@@ -427,33 +427,33 @@ channel.pipe.sendRaw('FOORAW', {'John':'Doe'});
 Ape.addEvent('beforeJoin', function(user, channel) {
 	Ape.log('Mein private : ' + channel.myprivate);
 });
-</source>
+```
 
 ==== getChannelByPubId ====
 
 Um ein ''channel'' Objekt mittels seiner ''pubid'' zu erhalten :
 
-<source lang=javascript>
+```js
 var channel = Ape.getChannelByPubid(pubid);
-</source>
+```
 
 ==== mkChan ====
 
 
 Erzeuge ein neuen Kanal :
 
-<source lang=javascript>
+```js
 var channel = Ape.mkChan('foo');
-</source>
+```
 
 ==== delChan ====
 
 
 Lösche einen vorhandenen Kanal :
 
-<source lang=javascript>
+```js
 var channel = Ape.delChan('foo'); /* kann ein String oder ''channel' Objekt sein */
-</source>
+```
 
 === Pipes ===
 
@@ -461,35 +461,35 @@ Wie vorher schon gesehen , eine Pipe ist ein Objekt das eine Art Verbinder durch
 
 Jede Pipe hat einen einzigartigen Identifizierer, '''pubid''' , der erhalten werden kann durch Benutzung des Folgenden :
 
-<source lang=javascript>
+```js
 pipe.getProperty('pubid');
-</source>
+```
 
 
 Das Server-Seitige JS bietet einen Weg um deine eigene Pipe, mit eigener Umgebung, zu erzeugen :
 
-<source lang=javascript>
+```js
 var mypipe = new Ape.pipe();
-</source>
+```
 
 
 Das iniziiert eine neue Pipe wo Benutzer ''data'' mittels des Kommandos '''SEND''' senden können.
 
-<source>
+```
 {"cmd":"SEND","chl":1,"sessid":"04ad0814f987e5f9891bffd6a73ef5a1","params":{"pipe":"6a3ae905fb508aff6f1e84458038f262","data":{"foo:"bar"}}}
 // wo die "pipe" Eigenschaft die öffentliche ID (pubid) von der Pipe ist.
-</source>
+```
 
 
 Um das das Kommando handhaben zu können , bietet das ''pipe'' Objekte ein einfachen 'Callback' :
 
-<source lang=javascript>
+```js
 var mypipe = Ape.pipe();
 mypipe.onSend = function(user, params) {
 	Ape.log(params.data.foo);
 	/* tuirgendwas(); */
 }
-</source>
+```
 
 
 Du kannst genauso eine private/öffentliche Eigenschaft bei einer Pipe setzen wie bei einem Benutzer oder Kanal Objekt.
@@ -508,9 +508,9 @@ APE Server erkaubt es sich mit einem MySQL Datenbank zu verbinden.
 
 <div class="note"><strong>Tip</strong> : Fals du APE's MySQL Funktionalität nutzen willst, beachte das  ''libmysqlclient-dev'' für die  Debian versions (auch für Ubuntu) installiert ist  und bei Redhat Distributionen (auch für CentOS)  ''mysql-devel'' installiert ist .</div>
 
-<source lang=javascript>
+```js
 var sql = new Ape.MySQL("ip:port", "benutzer", "Passwort", "Datenbank"); 
-</source>
+```
 
 Du musst einen Port angeben . In der Grundeinstellung benutzt MySQL 3306
 
@@ -519,22 +519,22 @@ Du musst einen Port angeben . In der Grundeinstellung benutzt MySQL 3306
 '''Verbindungs Callback'''
 
 * onConnect : Callback wird ausgelöst wenn eine Verbindung zum Server erfolgreich eingerichtet wurde.
-<source lang=javascript>
+```js
 sql.onConnect = function() {
     Ape.log('Verbinde zu meinem MySQL Server');
 }
-</source>
+```
 * onError : Callback ausgelöst wenn ein Verbindungfehler entsteht
-<source lang=javascript>
+```js
 sql.onError = function(errorNo) {
     Ape.log('Verbindungsfehler : ' + errorNo + ' : '+ this.errorString()); 
 }
-</source>
+```
 
 ==== Senden einer Anfrage (request) ====
 
 SELECT Anfrage : 
-<source lang=javascript>
+```js
 sql.query("SELECT * FROM table", function(res, errorNo) {
     if (errorNo) Ape.log('Anfrage Fehler : ' + errorNo + ' : '+ this.errorString()); 
     else {
@@ -544,15 +544,15 @@ sql.query("SELECT * FROM table", function(res, errorNo) {
         }); 
     }
 });
-</source>
+```
 
 INSERT Anfrage : 
-<source lang=javascript>
+```js
 sql.query("INSERT INTO table VALUES('a','b','c')", function(res, errorNo) {
     if (errorNo) Ape.log('Anfrage Fehler : ' + errorNo + ' : '+ this.errorString()); 
     else Ape.log('Eingefügt ' + this.getInsertId());
 });
-</source>
+```
 
 
 <div class="note">'''Tips:''' Um den letzten auto-incement Wert zu bekommen , benutze ''this.getInsertId()'' innerhalb der Callback Funktion</div>
@@ -561,9 +561,9 @@ sql.query("INSERT INTO table VALUES('a','b','c')", function(res, errorNo) {
 
 Um den Server vor SQL-injections zu schptzen müssen die Input Daten mit '''Ape.MySQL.escape()''' auskommentiert werden:
 
-<source lang=javascript>
+```js
 sql.query("SELECT nick FROM user WHERE login = '"+Ape.MySQL.escape(mylogin)+"'");
-</source>
+```
 
 
 
@@ -577,10 +577,10 @@ Ape serverseitige JS bieten diese nützlichen Allgemeinen Funktionen:
 
 Kodiert / Dekodiert Daten mit MIME base64 
 
-<source lang=javascript>
+```js
 var xxx = Ape.base64.encode('foo');
 var foo = Ape.base64.decode(xxx);
-</source>
+```
 
 ==== SHA1 ====
 
@@ -590,23 +590,23 @@ Berechnet den sha1 Hash von einem String (oder Binär).
 
 Gibt eine 40-Zeichen Hexadezimalzahl zurück.
 
-<source lang=javascript>
+```js
 var result = Ape.sha1.str("Hallo Welt");
-</source>
+```
 
 Du kanst auch eine HMAC-SHA1 Ergebnis bekommen durch angeben des geheimen Schlüssels als zweites Argument.
 
-<source lang=javascript>
+```js
 var result = Ape.sha1.str("Hallo Welt", "meingeheimerschlüssel");
-</source>
+```
 
 ===== sha1.bin() =====
 
 Der sha1 digest wird stattdessen in RAW Binär format mit der Länge 20 zurück gegeben.
 
-<source lang=javascript>
+```js
 var result = Ape.sha1.bin("Hallo Welt");
-</source>
+```
 
 
 (Anmerkung: Du kannst ein HMAC_SHA1 Ergebnis bekommen indem du sowas wie sha1.str() benutzt ).
@@ -615,9 +615,9 @@ var result = Ape.sha1.bin("Hallo Welt");
 
 Anwenden eines 'XOR' zwischen zwei Strings ( oder Binären) :
 
-<source lang=javascript>
+```js
 var result = Ape.xorize("key1", "key2");
-</source>
+```
 
 Intern benutzter Algorithmus :
 
@@ -625,7 +625,7 @@ Intern benutzter Algorithmus :
 for (i = 0; i < key1_len; i++) {
 	returned[i] = key1[i] ^ key2[i];
 }
-</source>
+```
 
 (Anmerkung : Die länge des zweite Argumentes muss höher sein als die des ersten Argumentes.)
 
@@ -637,55 +637,55 @@ Javascript bietet keine Zeitmesser Funktion  aus sich selbst heraus. APE bietet 
 
 Führt eine Funktion ,nach der angegebenen Verzögerung ( Millisekunden), aus.
 
-<source>
+```
 var timeoutID = Ape.setTimeout(func, delayms, [param1, param2, ...]);
-</source>
+```
 
-<source lang=javascript>
+```js
 var timeoutID = Ape.setTimeout(function(a, b) {
 	Ape.log("Foo : " + a + " Bar : " + b);
 }, 3000, "foo", "bar");
-</source>
+```
 
 ===== setInterval =====
 
 Wiederholter aufruf einer Funktion mit einer festen Zeitverzögerung zwischen jedem Aufruf.
 
-<source>
+```
 var timeoutID = Ape.setInterval(func, delay[, param1, param2, ...]);
-</source>
+```
 
 ===== clearTimeout =====
 
 Zeitmesser stoppen gesetzt mit Ape.setTimeout() oder Ape.setInterval().
 
-<source>
+```
 Ape.clearTimeout(timeoutID)
-</source>
+```
 
-<source lang=javascript>
+```js
 var timeoutID = Ape.setInterval(function(a, b) {
 	Ape.log("Foo : " + a + " Bar : " + b);
 }, 3000, "foo", "bar");
 
 Ape.clearTimeout(timeoutID);
-</source>
+```
 
 ==== Einbinden (Include) ====
 
 Einbinden und ausführen der angegebene Datei  im aktuellen Kontext .
 
-<source lang=javascript>
+```js
 include('./scripts/foo.js');
 
 Ape.log('Einige Variablen setzten in foo.js : ' + myfoovar);
-</source>
+```
 
 == Fall Studie ==
 
 Proxy.js :
 
-<source lang=javascript>
+```js
 Ape.registerCmd("PROXY_CONNECT", true, function(params, infos) {
 	if (!$defined(params.host) || !$defined(params.port)) {
 		return 0;
@@ -748,6 +748,4 @@ Ape.addEvent("adduser", function(user) {
 	user.proxys = new $H;
 })
 
-
-
-</source>
+```
