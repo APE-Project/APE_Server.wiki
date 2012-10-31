@@ -621,7 +621,7 @@ var result = Ape.xorize("key1", "key2");
 
 Intern benutzter Algorithmus :
 
-<source lang=c>
+```c
 for (i = 0; i < key1_len; i++) {
 	returned[i] = key1[i] ^ key2[i];
 }
