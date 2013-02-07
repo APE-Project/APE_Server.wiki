@@ -22,10 +22,13 @@ mkdir /usr/include/mysql/
 cp -R /usr/local/mysql/include/* /usr/include/mysql
 cp /usr/local/mysql/lib/libmysqlclient_r.* /usr/lib
 ```
+You can omit these step if you don't wish to build Ape with MySQL support.
 
 ### Compile APE
 You should now be able to compile APE using `./build.sh` command inside the APE Server source folder. 
 
 
 # From binaries
-To do...
+For MySQL support, Ape requires the `libmysqlclient_r.15.dylib` library. First, copy `dist/libmysqlclient_r.15.dylib` to `/usr/local/mysql/lib/` or install MySQL using the DMG from the MySQL website. 
+
+Ape can then be run as usual using the `./aped` command inside `./bin`. If the library is missing, errors will be thrown and Ape won't be able to work. 
