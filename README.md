@@ -14,10 +14,10 @@ The Javascript Client Framework can be found here: https://github.com/APE-Projec
 
 # Installing APE
 Go in the source directory and run
-``./build.sh``
-This script will build APE and all its modules.
-
-You can now go to Configure APE.
+```
+./build.sh
+```
+This script will build APE and all its modules. You can now go to Configure APE.
 
 # Links
 * [Official website](http://www.ape-project.org/)
