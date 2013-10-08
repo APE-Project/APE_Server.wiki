@@ -38,6 +38,6 @@ You installed MySQL 32 bits on a 64 Bits system.
 
 
 # From binaries
-For MySQL support, Ape requires the `libmysqlclient_r.*` libraries. First, copy `dist/mysql_lib/*` to `/usr/local/mysql/lib/` or install MySQL using the DMG from the MySQL website. Run the same command as described in the **MySQL Support** section of this page.
+For MySQL support, Ape requires the `libmysqlclient_r.*` libraries. First, copy `dist/mysql_lib/*` to `/usr/local/mysql/lib/` or install MySQL using the DMG from the MySQL website. Run the same command as described in the **[MySQL Support](https://github.com/APE-Project/APE_Server/wiki/OSX-Install-~-Mountain-Lion#mysql-support)** section of this page.
 
 Ape can then be run as usual using the `./aped` command inside `./bin`. If the library is missing, errors will be thrown and Ape won't be able to work. 
