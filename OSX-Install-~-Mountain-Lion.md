@@ -1,6 +1,6 @@
 # From source
 
-**!! IMPORTANT !!**
+## **!! IMPORTANT !!**
 As of Xcode5, Apple doesn't include gcc-4.2 in the command line tools. To successfully build APE on OSX, you need a copy of Xcode 4! You can find old version of Xcode and command line tools from Apple Developer center.
 
 ### First steps
