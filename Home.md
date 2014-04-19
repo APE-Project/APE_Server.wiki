@@ -17,14 +17,14 @@ Collaborape
 * [Google Groups APE Project](https://groups.google.com/forum/#!forum/ape-project)
 * [Github](https://github.com/APE-Project/)
 * [Gihub (JSF)](https://github.com/APE-Project/APE_JSF)
-* [[Links to other useful resources]]
+* [Links to other useful resources](Links)
 
 
 ## Table Of Contents
 ### Getting started
-[[Getting started with APE-Project]]
-[[APE Server install]]
-[[APE-Project Configuration]]
+* [[Getting started with APE-Project]]
+* [[APE Server install]]
+* [[APE-Project Configuration]]
 
 ### APE Server
 * [[APE Server Core]]
@@ -46,6 +46,6 @@ Collaborape
 * [[Get involved]]
 
 ### About Ape
-* [[History of this project]]
+* [[History of APE-Project]]
 * [[Contributers]]
 * [[License]]
