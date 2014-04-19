@@ -1,0 +1,1 @@
+You can use netstat for a simple count: ``netstat -lntp |grep 6969|wc -l``

@@ -1,5 +1,0 @@
-Official wiki : "http://ape-project.org/wiki/index.php?page=Main+page":http://ape-project.org/wiki/index.php?page=Main+page
-
-[[OSX Install ~ Mountain Lion]]
-[[CentOS 6 Dependencies]]
-[[Tutorials]] - recovery of official wiki page from 6 July 2012
