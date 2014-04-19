@@ -27,19 +27,22 @@ srvtimeout      50000
 ```
 
 
-And replace it to :```
+And replace it to :
+```
 option redispatch
 option forwardfor
 option  http-server-close
 maxconn 2000
 contimeout      5000
 clitimeout      50000
-srvtimeout      50000```
+srvtimeout      50000
+```
 
 This tells HAProxy to ignore the servers **keepalive** setting. If it were not specified, then in some cases the conditional rules (used below) would not be re-evaluated every time there is a new request.
 
 Next we add the subdomain and proxy detection. Add the fallowing code to the end of the file
-```
+
+```
 frontend public
   bind *:80
   acl is_ape hdr_end(host) -i ape.mydomain.com #Change this your domain
@@ -54,14 +57,16 @@ backend www
 
 backend ape
   timeout server 600s
-  server ape 127.0.0.1:6969```
+  server ape 127.0.0.1:6969
+```
 
 ***Note***: In this example, HAProxy will redirect to localhost, but you could easily plug in the IP to a different server.
 
-## Warp up
+## Wrap up
 
 Your HAProxy config file should now look like this
-```
+
+```
 # this config needs haproxy-1.1.28 or haproxy-1.2.1
 
 global
@@ -104,7 +109,8 @@ backend www
 
 backend ape
   timeout server 600s
-  server ape 127.0.0.1:6969```
+  server ape 127.0.0.1:6969
+```
 
 Don't forget to restart HAProxy every time you change the config file.
 
