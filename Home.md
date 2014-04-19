@@ -1,11 +1,6 @@
-#AJAX PUSH ENGINE (APE)- wiki
-
-
 Please feel free to add your own content, and / or copy (and abstract) useful content from [Google Groups APE Project](https://groups.google.com/forum/#!forum/ape-project) here. 
 
-If a topic does not yet exist, please add it and try to provide what you know about this topic. 
-
-Don't be afraid to make errors, they will be corrected by other members.
+If a topic does not yet exist, please add it and try to provide what you know about this topic. Don't be afraid to make errors, they will be corrected by other members.
 
 If you think a topic is unclear, please don't use this wiki to ask questions, but insert a comment inside that topic, that this needs further explanation. By doing so this wiki can evolve to a vital source of all combined knowledge about the APE project. 
 
