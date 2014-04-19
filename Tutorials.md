@@ -38,7 +38,7 @@ On the client side, you just have to intercept event from APE server. To make yo
 
 
 #Start playing with your APE
-* [Hello world]: Your first APE application#
+* [[Hello world]]: Your first APE application#
 
 
 #External resources
