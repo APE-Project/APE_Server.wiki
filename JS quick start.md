@@ -1,4 +1,4 @@
-# Commands
+! Commands
 
 ## RegisterCmd
 
@@ -46,8 +46,8 @@ You just need to return an array with two elements:
 
 ```javascript
 	Ape.registerCmd("foocmd", true, function(params, infos) {
-		if (#$defined(params.john)) return 0; // send a "BAD_PARAMS" RAW to the user
-		if (params.john #= "doe") return ["209", "NOT_A_JOHN_DOE"];
+		if (!$defined(params.john)) return 0; // send a "BAD_PARAMS" RAW to the user
+		if (params.john != "doe") return ["209", "NOT_A_JOHN_DOE"];
 		return 1;
 	});
 ```
@@ -63,7 +63,7 @@ Hook an existing command (to add some arguments, for instance)
 
 ```javascript
 	Ape.registerHookCmd("foocmd", function(params, infos) {
-		if (#$defined(params.john)) return 0;
+		if (!$defined(params.john)) return 0;
 		return 1;
 	});
 ```
@@ -80,8 +80,8 @@ You need to return a special formatted object:
 
 ```javascript
 	Ape.registerHookCmd("foocmd", function(params, infos) {
-		if (#$defined(params.john)) return 0;
-		if (params.john #= "doe") return ["209", "NOT_A_JOHN_DOE"];
+		if (!$defined(params.john)) return 0;
+		if (params.john != "doe") return ["209", "NOT_A_JOHN_DOE"];
 		return {
 			'raw':{'name':'CUSTOM_RAW','data':{'foo':'bar'}}
 		};
@@ -93,7 +93,7 @@ The user will receive:
 [{"time":"1255399359","raw":"CUSTOM_RAW","data":{"foo":"bar"}}]
 ```
 
-#RAW
+!RAW
 
 A RAW is a "message" that you can send to a pipe (add it to the pipe's message queue).
 A message is formatted like the following:
@@ -107,7 +107,7 @@ Example:
 {"time":"1255281320","raw":"FOOBAR","data":{"foo":"bar","anything":["a","b"]}}
 ```
 
-##sendRaw
+## sendRaw
 Each APE entity has a pipe (users, channels, proxy, and so on).
 
 ```javascript
@@ -137,7 +137,7 @@ You can retrieve a pipe by its pubid:
 ```
 This will send the RAW to the pipe which has a pubid that matches params.pubid
 
-##sendResponse
+## sendResponse
 With registerCmd or registerHookCmd you sometimes need to send a response.
 Indeed, you could use a simple infos.user.pipe.sendRaw, but the client can't handle a callback response on the command that it sent.
 To fill this gap, you can directly use:
@@ -150,9 +150,9 @@ To fill this gap, you can directly use:
 
 This will add the chl received from the command to the RAW.
 
-#Events
+!Events
 
-##You can listen for "special events", such as :
+## You can listen for "special events", such as :
 * adduser When a user connects to APE
 * deluser When a user disconnects
 * beforeJoin / join / afterJoin When a user joins a channel
@@ -182,12 +182,12 @@ Ape.addEvent("join", function(user, channel) {
 
 ```
 
-#Sockets
+!Sockets
 
 APE JS Server-Side provides a complete API for both server and client sockets
-All sockets are non-blocking and event driven, that means you get High I/O performance#
+All sockets are non-blocking and event driven, that means you get High I/O performance!
 
-##On the client
+## On the client
 
 Steps :
 
@@ -200,7 +200,7 @@ flushlf (bool) means that onRead event is fired only when a \n is received (data
 
 ```javascript
 socket.onConnect = function() {
-	Ape.log("We are connected #");
+	Ape.log("We are connected !");
 	this.write("Hello\n");
 }
 ```
@@ -216,7 +216,7 @@ This callback is fired when new data is ready. If flushlf was set up to true, tr
 
 ```javascript
 socket.onDisconnect = function() {
-	Ape.log("Gone #");
+	Ape.log("Gone !");
 }
 ```
 
@@ -245,20 +245,20 @@ This binds "0.0.0.0" (all IPs attributed to the machine) on the given port.
 
 ```javascript
 socket.onAccept = function(client) {
-	Ape.log("New client #");
+	Ape.log("New client !");
 	client.write("Hello world\n");
 }
 ```
 onAccept is fired when a new client is connecting.
 
-###Other callbacks (same API than socketClient):
+## #Other callbacks (same API than socketClient):
 * onRead = function(client, data){}
 * onDisconnect = function(client)
 * client.close()
 * client.write(data); 
 
 
-##Note that you can store private data to the client objects and retrieve them on other callbacks :
+## Note that you can store private data to the client objects and retrieve them on other callbacks :
 
 ```javascript
 socket.onAccept = function(client) {
@@ -270,14 +270,14 @@ socket.onRead = function(client, data) {
 }
 ```
 
-###Users
+### Users
 
 A user is created when a client sends a "CONNECT" command and succeeds to log in.
 You can do several actions through the Javascript user object:
 * setting/getting public or private properties
 * Sending RAW's 
 
-###setProperty
+### setProperty
 This function sets a public property that is sent to each other users in relation to this user (same channels, private messages).
 
 ```javascript
@@ -288,14 +288,14 @@ The foo property can now be retrieved on the client-side (JSF).
 
 The value can be either a string, an integer or an object/Array
 
-###getProperty
+### getProperty
 This function get a public property.
 
 ```javascript
 var prop = user.getProperty('foo');
 ```
 
-###Private properties
+### Private properties
 The javascript user object is created when a user connects to APE and destroyed when they leave or are disconnected by the server.
 This object is persistent. This means that you can store anything into it and retrieve it later.
 
@@ -309,14 +309,14 @@ Ape.registerCmd("helloworld", function(params, infos) {
 });
 ```
 
-###getUserByPubid
+###  getUserByPubid
 To retrieve a user by its pubid:
 
 ```javascript
 var user = Ape.getUserByPubid(pubid);
 ```
 
-###User pipe
+### User pipe
 
 Each user object has a pipe object in order to send it a RAW.
 
@@ -324,14 +324,14 @@ Each user object has a pipe object in order to send it a RAW.
 user.pipe.sendRaw("RAW", {"foo":"bar"});
 ```
 
-###join
+### join
 Force a user to join a channel :
 
 ```javascript
 user.join('mychannel'); /* can be either a channel name or a channel object */
 ```
 
-###left
+### left
 Force a user to left a channel :
 
 ```javascript
@@ -343,7 +343,7 @@ Channel objects work just like user objects.
 
 You can set/get private or public properties.
 
-###getChannelByName
+### getChannelByName
 To retrieve a channel object by its name:
 
 ```javascript
@@ -358,7 +358,7 @@ Ape.addEvent('beforeJoin', function(user, channel) {
 ```
 
 
-###getChannelByPubId
+### getChannelByPubId
 To retrieve a channel object by its pubid :
 
 ```javascript
@@ -379,7 +379,7 @@ Delete an existing channel :
 var channel = Ape.delChan('foo'); /* Can be a string or a channel object */
 ```
 
-##Pipes
+## Pipes
 As seen before, a pipe is an object that is a kind of connector through which RAWs are sent on.
 Each pipe has a unique identifier, pubid, which can be retrieved using:
 
@@ -418,7 +418,7 @@ You can also set private/public properties on a pipe just like on a user or chan
 * pipe.myprivate 
 
 
-##MySQL
+## MySQL
 
 APE server allow you to connect to your MySQL database.
 Connecting
@@ -431,7 +431,7 @@ you must specify the port, by default mysql uses port 3306.
 For now you must specify a user and password, mysql module does not support yet connecting with a user without password.
 Tips : You can use the local MySQL Unix socket by giving /var/run/mysqld/mysqld.sock as hostname
 
-###Connect callback
+### Connect callback
 Callback fired when connection to mysql server is sucessfuly etablished 
 
 ```javascript
@@ -440,7 +440,7 @@ sql.onConnect = function() {
 }
 ```
 
-###Error callback
+### Error callback
 Callback fired when a connection error occured 
 
 ```javascript
@@ -449,7 +449,7 @@ sql.onError = function(errorNo) {
 }
 ```
 
-###Query mySql
+### Query mySql
 
 Select request :
 
@@ -476,7 +476,7 @@ sql.query("INSERT INTO table VALUES('a','b','c')", function(res, errorNo) {
 
 Tips : to get the last auto-incremeted value use this.getInsertId() in the callback function.
 
-###Escaping
+### Escaping
 To prevent SQL injections you must escape you input data with Ape.MySQL.escape() :
 
 ```javascript
@@ -485,11 +485,11 @@ sql.query("SELECT nick FROM user WHERE login = '"+Ape.MySQL.escape(mylogin)+"'")
 
 For now callback function is mandatory, if you don't want your request to have a callback function, use the mootools feature $empty as second argument
 
-##Utils
+## Utils
 
 APE server-side JS provides these useful natives functions:
 
-###Base64
+### Base64
 Encodes/Decodes data with MIME base64
 
 ```javascript
@@ -497,7 +497,7 @@ var xxx = Ape.base64.encode('foo');
 var foo = Ape.base64.decode(xxx);
 ```
 
-###SHA1
+### SHA1
 Calculate the sha1 hash of a string (or a binary).
 
 ```javascript
@@ -524,7 +524,7 @@ var result = Ape.sha1.bin("hello world");
 ```
 (Note: You can get a HMAC_SHA1 result using it like sha1.str()).
 
-###Xorize
+### Xorize
 
 Apply a 'XOR' between two string (or binary) :
 
@@ -541,10 +541,10 @@ for (i = 0; i < key1_len; i++) {
 ```
 (Note: the second argument's length must be higher than the first argument's length.)
 
-##Timers
+## Timers
 
 Javascript doesn't provide any timer functions on its own. APE provides a timer API just like browsers does (with the same API as Firefox).
-###setTimout
+### setTimout
 Executes a function after the specified delay (milliseconds).
 
 ```javascript
@@ -555,14 +555,14 @@ var timeoutID = Ape.setTimeout(function(a, b) {
 }, 3000, "foo", "bar");
 ```
 
-###setInterval
+### setInterval
 Calls a function repeatedly, with a fixed time delay between each call
 
 ```javascript
 var timeoutID = Ape.setInterval(func, delay[, param1, param2, ...]);
 ```
 
-###clearTimeout
+### clearTimeout
 Stop the timer set by Ape.setTimeout() or Ape.setInterval().
 
 ```javascript
@@ -574,7 +574,7 @@ Ape.clearTimeout(timeoutID);
 
 ```
 
-###include
+### include
 Execute the given file in the current context.
 
 ```javascript
@@ -582,13 +582,13 @@ include('./scripts/foo.js');
 Ape.log('some variable set in foo.js : ' + myfoovar);
 ```
 
-#Case study
+!Case study
 
-##Proxy.js :
+## Proxy.js :
 
 ```javascript
 Ape.registerCmd("PROXY_CONNECT", true, function(params, infos) {
-	if (#$defined(params.host) || #$defined(params.port)) {
+	if (!$defined(params.host) || !$defined(params.port)) {
 		return 0;
 	}
 	var socket = new Ape.sockClient(params.port, params.host);
@@ -626,7 +626,7 @@ Ape.registerCmd("PROXY_CONNECT", true, function(params, infos) {
  
 	socket.onDisconnect = function(data) {
 		if ($defined(this.pipe)) {
-			if (#this.pipe.nouser) { /* User is not available anymore */
+			if (!this.pipe.nouser) { /* User is not available anymore */
 				infos.user.pipe.sendRaw("PROXY_EVENT", {"event": "disconnect"}, {from: this.pipe});
 				infos.user.proxys.erase(this.pipe.getProperty('pubid'));
 			}
