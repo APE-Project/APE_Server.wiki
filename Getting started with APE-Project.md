@@ -18,7 +18,7 @@ One of these plugins is very powerful because it embeds the spidermonkey JavaScr
 # Run your own APE Server
 There are different ways to use the APE Server on a dedicated server :
 * APE with it's own dedicated IP in order to use port 80 (See: How to [[APE Server Configuration Port 80]])
-* APE on a server where it gets along with Apache (See: How to [[APE Server Configuration Port 80]]) 
+* APE on a server where it gets along with Apache (See: How to [[APE Server Configuration Apache]]) 
 * APE on a server where it communciates via ssl (See: How to [[APE Server Configuration SSL Tunnel]]) 
 
 Once you know what option you can (or want) to use, you'll need to:
