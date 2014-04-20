@@ -5,4 +5,4 @@ There are two different ways to use the APE Server on a dedicated server:
 
 
 ### Now what?
-You can proceed to the next step: [Configuration DNS]
+You can proceed to the next step: [[Configuration DNS]]
