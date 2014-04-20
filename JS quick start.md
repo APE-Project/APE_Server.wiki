@@ -1,4 +1,4 @@
-! Commands
+# Commands
 
 ## RegisterCmd
 
@@ -93,7 +93,7 @@ The user will receive:
 [{"time":"1255399359","raw":"CUSTOM_RAW","data":{"foo":"bar"}}]
 ```
 
-!RAW
+# RAW
 
 A RAW is a "message" that you can send to a pipe (add it to the pipe's message queue).
 A message is formatted like the following:
@@ -182,7 +182,7 @@ Ape.addEvent("join", function(user, channel) {
 
 ```
 
-!Sockets
+# Sockets
 
 APE JS Server-Side provides a complete API for both server and client sockets
 All sockets are non-blocking and event driven, that means you get High I/O performance!
@@ -251,7 +251,7 @@ socket.onAccept = function(client) {
 ```
 onAccept is fired when a new client is connecting.
 
-## #Other callbacks (same API than socketClient):
+### Other callbacks (same API than socketClient):
 * onRead = function(client, data){}
 * onDisconnect = function(client)
 * client.close()
