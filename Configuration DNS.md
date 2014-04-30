@@ -72,4 +72,4 @@ Do not use localhost for your domain or any domain without TLD or your APE insta
 Run your APE Server
 
 ### Now what?
-You can proceed to the next step: [Configuration apejsf]
+You can proceed to the next step: [[Configuration apejsf]]
