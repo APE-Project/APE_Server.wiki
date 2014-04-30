@@ -11,7 +11,7 @@ Collaborape
 ## Usefull links
 * [Google Groups APE Project](https://groups.google.com/forum/#!forum/ape-project)
 * [Github](https://github.com/APE-Project/)
-* [Gihub (JSF)](https://github.com/APE-Project/APE_JSF)
+* [Github (JSF)](https://github.com/APE-Project/APE_JSF)
 * [Links to other useful resources](Links)
 
 
