@@ -2,6 +2,20 @@ By default, APE Server run on port 6969. This can be a problem for some users be
 
 One workaround is to use a proxy to managed connection on port 80 and redistribute everything related to APE on port 6969 and the rest back to Apache or Nginx on another port like 8080. This page is there to show you how you can achieve that using HAProxy.
 
+# How it all works 
+The thing is you can't have two services running on the same port. It's like telephone extensions in a office. By default, you call a dedicated number (the server IP) and end up at the receptionist (Apache, on port 80) unless you explicitly specify the APE extension (Port 6969). 
+
+You can use Apache web proxy so that when people call your office at the office number (server IP), they are dispatched directly to Apache (port 80) which now act as the receptionist and transfert the call (proxy) to APE (at extention 6969) if Apache see that the call is for APE. The thing is, it does work for default connexion (Long pooling), but Apache is not handling web socket correctly.
+
+Now comes HaProxy. HaProxy act as the receptionist. When someone call the office (server) on the office number (Server IP), the first person they get to is the receptionist (HaProxy, now at port 80) who dispatch the call to APE (at extention 6969) if the call is for APE (Either a websocket connexion or a specific subdomain) OR Apache (now moved at any extension, for example 8080) if the call is not for APE. It basically goes like this :
+
+![](http://i.imgur.com/kuruLFI.png)
+
+So you basically need to relocate Apache on port 8080 (or anything you want). This needs to be done for all the virtualhosts and there is also a global config I think for it (google it).
+
+(And the nice thing about HaProxy: if you want to scale your office, it really act as a receptionist. If Apache is not avaiable for some reason or is overloaded, HA can take care of loadbalacing between multiple (apache) server. You also could, technically, even have APE on a different host with this).
+
+Now let's do it!
 
 # Requirements
 * Ape Server running on port 6969
