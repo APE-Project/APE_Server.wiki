@@ -7,3 +7,7 @@
 
 
  [love spells](http://www.saulat.com) Powerful Love Spells like Love Binding Spells, Get Back Lost Love Spell, Make Your Love Leave You Spell, Get Back Old Love Spell and more, also Love Spells Casting available.
+
+
+ [Effective magic spells](http://www.newspells.com/magic-spells.htm) Want to know how magical spells work ? Turn off your eyes and see real result with help of magic spells, Magic Spells will give you better life, Cast Magic Spells today and check result. Email us at newspells@gmail.com
+
